@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Index the primes from zero, so $(p_n)_{n\\ge 0}=(2,3,5,7,11,\\ldots)$.",
+      "id": "initial-prime-row",
+      "lean_fragment": "Nat.nth Nat.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all integers $k,n\\ge 0$, define the difference array by\n$$d_{0,n}=p_n,\\qquad d_{k+1,n}=\\lvert d_{k,n+1}-d_{k,n}\\rvert.$$",
+      "id": "recursive-rows",
+      "lean_fragment": "let differences : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ)\n    (Nat.nth Nat.Prime)\n    (fun _ previous n => Int.natAbs ((previous (n + 1) : ℤ) - (previous n : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "repeatedly replace each row by the absolute differences of consecutive entries.",
+      "id": "adjacent-absolute-differences",
+      "lean_fragment": "Int.natAbs ((previous (n + 1) : ℤ) - (previous n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k\\ge 1$?",
+      "id": "positive-step-quantifier",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the first entry of every row obtained after at least one step equal to $1$? Equivalently, is $d_{k,0}=1$",
+      "id": "leftmost-entry",
+      "lean_fragment": "differences k 0 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-247338f518f029fb0edc64e60329d9be09957ed2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the increasing sequence of all primes, defines each row by the same adjacent absolute differences, and checks the first entry at every positive step. A proof would cover all such steps. A counterexample at any one of them would settle the question in the negative.",
+      "credit": "François Proth published the equivalent assertion in 1878. Norman L. Gilbreath independently rediscovered it in 1958. Killgrove and Ralston, Odlyzko, Plouffe, and Colonna reported finite computations. Zachary Chase proved a result for small independent random gaps. Chase, Zach Hunter, and Terence Tao proved an eventual result in a random model and a conditional criterion for finite arrays. Leila Muney’s July 2026 preprint records the prime conjecture as open.",
+      "motivation": "Taking absolute differences removes the order within each pair while retaining information about the gaps between consecutive primes. The first few rows all begin with one even though entries farther to the right vary. Gilbreath’s conjecture asks whether that first entry stays one at every positive iteration.",
+      "statement": "Starting from the increasing sequence of all primes, repeatedly replace each row by the absolute differences of consecutive entries. Is the first entry of every row obtained after at least one step equal to $1$? Equivalently, is $d_{k,0}=1$ for every integer $k\\ge 1$?",
+      "title": "Gilbreath’s conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题以递增的全体素数为初始行，用相邻项之差的绝对值定义每一新行，并取每次差分所得行的首项。证明需要覆盖每一次正次数迭代。在任意一次差分中找到首项不等于一，即可否证猜想。",
+      "credit": "弗朗索瓦·普罗特于一八七八年发表了等价断言。诺曼·吉尔布雷思于一九五八年独立重新提出。基尔格罗夫与拉尔斯顿、奥德利兹科、普卢夫和科洛纳报告了有限计算结果。扎卡里·蔡斯证明了小而独立的随机间隙情形下的结论。蔡斯、扎克·亨特和陶哲轩证明了随机模型中的最终性质，并给出了有限阵列的条件判据。莱拉·穆尼在二零二六年七月的预印本中记载素数猜想仍开放。",
+      "motivation": "相邻项之差的绝对值保留了两项之间的间隔。查看前几行，可以发现右侧数值多变，每个新行的首项却都是一。吉尔布雷思猜想问的是，从全体素数出发反复做同一运算之后，这个规律是否在每一次差分中都成立。",
+      "statement": "从按递增顺序排列的全体素数开始，反复取每行相邻两项之差的绝对值，得到下一行。每次差分所得新行的首项是否都等于 $1$？等价地，对每个整数 $k\\ge 1$，是否都有 $d_{k,0}=1$？",
+      "title": "吉尔布雷思猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192314-3085-EveryPrimeDifferenceRowStartsWithOne",
+  "review_scope": {
+    "boundary_cases": "Row zero is excluded from the equality and starts with 2. Row one starts with the magnitude of 3 minus 2, which is 1. In forming row two from the row beginning 1, 2, 2, the first two outputs are 1 and 0. Reversing the order of subtraction preserves both magnitudes.",
+    "correspondence": {
+      "conclusion": "The entry with column index zero is exactly one at every positive row index. An index where that entry differs from one would refute the assertion.",
+      "correspondence": "Deleting Proth’s initial 1 shifts columns by one at every depth because the difference operator commutes with deleting the first term. Chase’s first column, numbered one, is therefore Proth’s second column and the frozen array’s column zero. Reindexing columns preserves each row number and the difference rule.",
+      "definitions": "The frozen row with index zero is the increasing enumeration of all primes. The row at the successor of any natural-number index is the absolute difference of adjacent entries in the preceding row, using ordinary integer subtraction before taking the magnitude.",
+      "hypotheses": "The row is fixed to the actual primes, the two indices are nonnegative, and the equality is tested at every strictly positive row index. There are no additional assumptions on prime gaps.",
+      "reviewer": "site-review-2L42WaPC6Dm2oKXvW1tlacqQNhWJWgQPyQ5Ur-dfX-Q",
+      "scope": "The revision registers the prime-sequence conjecture. Proth’s inverse reconstruction and construction questions below the assertion have separate objectives. The supplied administrative snapshot is awaiting source review and target admission. The Lean correspondence is assessed by reading the frozen declaration.",
+      "source_statement": "On printed page 237 of Sur la série des nombres premiers, Proth asserts an alternating sequence of first entries and restates it as an all-ones second oblique column among the difference rows. His initial row on page 236 begins with 1. Chase’s journal version, section 1, page 2611, formulates the conjecture on the prime row beginning with 2."
+    },
+    "dependencies": "The target imports Mathlib and uses Nat.nth, Nat.Prime, Nat.rec, integer coercions, and Int.natAbs. The fixed Formal Conjectures intake file gives the same initial enumerator, difference construction, and positive-depth claim. It registers the theorem as open and has a sorry placeholder. The literature computations and the model hypotheses are absent from the target’s premises.",
+    "domains": "Both array indices and all array entries are natural numbers. The two neighboring entries are embedded in the integers for subtraction, and Int.natAbs returns the nonnegative magnitude as a natural number. The zeroth row has all primes in increasing order.",
+    "nonvacuity": "The infinitude of primes ensures that every base entry exists and every later row has a neighbor at each position. The test at row one has a true positivity premise and a concrete value. At general depth k, the tested entry depends only on the first k plus one primes.",
+    "preparer": "site-publication-247338f518f029fb0edc64e60329d9be09957ed2",
+    "reviewer": "site-review-2L42WaPC6Dm2oKXvW1tlacqQNhWJWgQPyQ5Ur-dfX-Q",
+    "source_sha256": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269",
+    "target_digest": "c2b06e9e94cd075e87438493ae3055f3803ab283b516353345d0e5dbdc66f7a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "François Proth",
+      "Norman L. Gilbreath"
+    ],
+    "locator": "Proth, 1878, printed pp. 236–237, the two assertions immediately below the difference table on p. 237. Chase, 2024, section 1, p. 2611, gives the modern form with initial term two.",
+    "path": "README.md",
+    "prior_credit": "François Proth published the equivalent formulation in 1878. Norman L. Gilbreath independently rediscovered it in 1958. Killgrove and Ralston, Odlyzko, Plouffe, and Colonna reported finite computations. Chase proved an analogue for small independent random gaps. Chase, Hunter, and Tao proved an analogue for Cramér’s random model and a deterministic criterion with additional hypotheses.",
+    "revision": "247338f518f029fb0edc64e60329d9be09957ed2",
+    "sha256": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269"
+  },
+  "source_digest": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269",
+  "sources": {
+    "README.md": {
+      "sha256": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet differences : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ)\n    (Nat.nth Nat.Prime)\n    (fun _ previous n => Int.natAbs ((previous (n + 1) : ℤ) - (previous n : ℤ)))\n∀ k : ℕ, 0 < k → differences k 0 = 1\n)\n",
+    "state": "preparing",
+    "target_digest": "c2b06e9e94cd075e87438493ae3055f3803ab283b516353345d0e5dbdc66f7a8"
+  },
+  "target_id": "proposition"
+}
