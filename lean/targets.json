@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192314-3085-EveryPrimeDifferenceRowStartsWithOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Starting from the increasing sequence of all primes, repeatedly replace each row by the absolute differences of consecutive entries. Is the first entry of every row obtained after at least one step equal to $1$? Equivalently, is $d_{k,0}=1$ for every integer $k\\ge 1$?",
+          "title": "Gilbreath’s conjecture",
+          "value": "The target pins down the complete left-edge assertion for the actual prime sequence. A proof covers every positive iteration, and a counterexample at any positive iteration refutes the conjecture."
+        },
+        "zh": {
+          "statement": "从按递增顺序排列的全体素数开始，反复取每行相邻两项之差的绝对值，得到下一行。每次差分所得新行的首项是否都等于 $1$？等价地，对每个整数 $k\\ge 1$，是否都有 $d_{k,0}=1$？",
+          "title": "吉尔布雷思猜想",
+          "value": "冻结命题刻画真实素数序列差分阵列的完整左边缘。证明需要覆盖每一次正次数迭代，任意一次正次数迭代的反例均可否证猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "François Proth",
+          "Norman L. Gilbreath"
+        ],
+        "locator": "Proth, 1878, printed pp. 236–237, the two assertions immediately below the difference table on p. 237. Chase, 2024, section 1, p. 2611, gives the modern form with initial term two.",
+        "path": "README.md",
+        "prior_credit": "François Proth published the equivalent formulation in 1878. Norman L. Gilbreath independently rediscovered it in 1958. Killgrove and Ralston, Odlyzko, Plouffe, and Colonna reported finite computations. Chase proved an analogue for small independent random gaps. Chase, Hunter, and Tao proved an analogue for Cramér’s random model and a deterministic criterion with additional hypotheses.",
+        "revision": "a307dedc0bc6877d096e11bd4d015b7551dc168d",
+        "sha256": "ec3e52ac4362960c4d414cbfa3bac43c3023b4e678d9ad1d41071cd0861c14b0"
+      },
+      "state": "preparing",
+      "target_digest": "c2b06e9e94cd075e87438493ae3055f3803ab283b516353345d0e5dbdc66f7a8"
+    }
+  }
 }
