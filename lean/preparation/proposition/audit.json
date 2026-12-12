@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The leading entry is 2 in column zero. Proth’s leading 1 lies before this 2 and is removed when passing to the modern array.",
+      "clause": "initial-prime-row",
+      "conclusion": "At depth zero the frozen row equals the prime-only row in Chase’s section 1 after moving his column numbering back by one.",
+      "definitions": "Nat.nth Nat.Prime is the zero-based increasing enumeration of the naturals satisfying Nat.Prime. Its columns zero and one are 2 and 3.",
+      "dependencies": "The base input to Nat.rec is Nat.nth Nat.Prime from Mathlib, which is also the initial enumerator used in the pinned Formal Conjectures file.",
+      "hypotheses": "Primality is intrinsic to the initial row. Infinitude of primes makes the enumeration valid at each index without a bound on that index.",
+      "nonvacuity": "The sequence begins 2, 3, 5, 7, and 11, so the displayed prefix and its initial neighbors are concrete instances of the definition.",
+      "quantifiers": "There is one base row defined at every natural-number column. The enumeration ranges over all primes in increasing order.",
+      "scope_and_credit": "Proth’s page 236 fixes the historical sequence with 1 adjoined. Chase’s section 1 fixes the modern prime row beginning at 2. Removing the adjoined entry commutes with constructing every later row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first successor case applies once to the original primes. In any row, column zero uses previous columns zero and one.",
+      "clause": "recursive-rows",
+      "conclusion": "The resulting function agrees with the frozen displayed recurrence at every pair of natural indices by the base equation and the successor equation.",
+      "definitions": "Nat.rec takes the prime row as the zero case and constructs the successor row from the preceding function by comparing columns n and n plus one.",
+      "dependencies": "The dependent motive of Nat.rec is constant at functions from natural numbers to natural numbers. Integer subtraction and Int.natAbs supply the natural result of each successor step.",
+      "hypotheses": "The only data for the recursive step are the already constructed natural-valued row and an index in that row. The construction requires no estimate for prime gaps.",
+      "nonvacuity": "The starting row is infinite, and a neighbor exists for every natural column. Each entry at a fixed finite depth is determined by finitely many prime inputs.",
+      "quantifiers": "Natural-number recursion defines a whole function on natural-number columns at each depth. Its successor case applies to every previous depth and every column.",
+      "scope_and_credit": "Proth’s page 237 expressly repeats the same differencing operation indefinitely. Chase’s displayed recurrence has the same depth convention and starts with all primes in increasing order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With adjacent entries 4 and 2 in that order, this code obtains magnitude 2 from the integer difference of 2 and 4. Equal entries give zero.",
+      "clause": "adjacent-absolute-differences",
+      "conclusion": "Subtracting the adjacent entries in either order gives the same absolute difference, so the order in the Lean code agrees with Chase and Proth.",
+      "definitions": "The casts of both operands to the integers occur before subtraction. Int.natAbs then gives the larger entry minus the smaller as a natural number.",
+      "dependencies": "The integer cast preserves the value of each natural operand, and Int.natAbs recovers the nonnegative magnitude even where the integer difference is negative.",
+      "hypotheses": "Each operand is a nonnegative integer from the preceding row. Later rows may decrease from one column to the next or contain repeated values.",
+      "nonvacuity": "Both cases actually occur in the first difference row 1, 2, 2, 4, 2. The pair 2 and 2 gives zero, and the pair 4 and 2 gives two.",
+      "quantifiers": "For every natural index n in the previous row, the next row is formed from the pair at n and n plus one.",
+      "scope_and_credit": "This implements Proth’s instruction to subtract the smaller term from the larger and Chase’s explicit absolute-difference recurrence. The signed annotations on Proth’s page 238 are a later analysis of the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality is out of scope at depth zero, where the first prime is 2. Depth one is included and has first entry the absolute difference between 2 and 3.",
+      "clause": "positive-step-quantifier",
+      "conclusion": "The equality is required on every positive depth, which is Chase’s claim from the first iteration onward and Proth’s assertion about the rows of differences.",
+      "definitions": "The recursion counts the prime row as zero and advances the depth by one each time the operator is applied.",
+      "dependencies": "The pinned upstream theorem quantifies over ℕ+, whose elements correspond to the natural numbers with the strictly positive condition used here.",
+      "hypotheses": "Positivity is the sole premise of the quantified implication. It introduces neither an upper bound nor a threshold that depends on the initial data.",
+      "nonvacuity": "The premise holds at depth one and at each of its successors, and the recursion defines the first term at all of these depths.",
+      "quantifiers": "The target quantifies over every natural k and imposes the equality whenever zero is strictly less than k. These indices are exactly the integers at least one used in the frozen statements.",
+      "scope_and_credit": "Odlyzko’s abstract and section 1 report computation from primes below ten trillion and cite Killgrove and Ralston’s earlier finite check. Plouffe’s arXiv version 2 reports a finite computation up to one hundred trillion using overlapping blocks, and Colonna’s 18 March 2026 report gives the finite bound of one and a half quadrillion. Chase’s Theorem 1 gives eventual almost sure behavior for small independent random gaps. Each of those quantifiers leaves the full prime assertion unresolved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first difference row begins 1, 2, 2. Its leftmost entry satisfies the asserted equality even though its immediate neighbor is 2.",
+      "clause": "leftmost-entry",
+      "conclusion": "The equation expresses the left-edge assertion in full. A violated equality at any positive row refutes the frozen proposition.",
+      "definitions": "Column zero is the first term in the frozen convention and column one in Chase’s convention. By shift of the initial row, it is also column one in Proth’s zero-based array.",
+      "dependencies": "Only adjacent differences connect the leftmost entry at depth k to the first k plus one primes. This finite dependence follows by induction and does not constrain k.",
+      "hypotheses": "The tested entry comes from the fixed prime array and the row index is positive. The equality requires the particular value one.",
+      "nonvacuity": "In an initial segment of length m, each positive depth below m has a first entry equal to the corresponding one in the infinite array. Conversely, any depth k is visible in the triangle from the first k plus one primes. Thus the every-prefix formulation and the infinite assertion are equivalent.",
+      "quantifiers": "At each permitted depth the assertion selects column zero, a single entry. Other columns remain involved only through the recurrence that produces that entry.",
+      "scope_and_credit": "Muney’s version 2 introduction records the equivalent every-prefix conjecture as open on 16 July 2026, and the paper studies finite local extensions. Chase, Hunter, and Tao’s Theorem 1.2 gives eventual almost sure membership in zero and one for independent geometric inputs. Their Theorem 1.6 gives a conditional bottom-entry bound for finite arrays under a bound on the inputs and two exclusions of long blocks. The required block exclusions have not been established for the normalized prime gaps in that paper. The stored roles appropriately give the historical claim and dated open status, with the finite, random, and conditional results as background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e1395e7bd53a3eac475f35a7cb9905413ff32a358bca1e03fddfd78bc8417cd",
+  "repository": "lean4human/L4H-20261212-192314-3085-EveryPrimeDifferenceRowStartsWithOne",
+  "reviewer_operation": "site-review-2L42WaPC6Dm2oKXvW1tlacqQNhWJWgQPyQ5Ur-dfX-Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Proth scan on printed page 236 shows the initial row 1, 2, 3, 5, 7, and so on. On page 237 he instructs readers to subtract the smaller of each neighboring pair from the larger and continue indefinitely. Under the table he gives the alternating first entries 1, 0, 1, 0, and so on, and writes « la seconde colonne oblique, des différences, ne contiendra que le chiffre 1. » Write A(k,j) for Proth’s array and B(k,j) for the prime-only array, with columns numbered from zero. The initial rows give A(0,j+1) = B(0,j). Applying the same operation to both pairs of neighboring terms proves A(k,j+1) = B(k,j) by induction on k. Thus Proth’s second oblique column among the difference rows is B(k,0) for k at least one. For the other historical formulation, set x(k) = A(k,0). Then x(1) = 1 and x(k+1) = |B(k,0) - x(k)|. If B(k,0) is always 1, this recurrence switches x(k) between 1 and 0. Conversely, when the alternating pattern switches from 1 to 0, the recurrence forces B(k,0) = 1, and when it switches from 0 to 1, nonnegativity of B(k,0) again forces B(k,0) = 1. Chase’s journal section 1 states the same unbounded prime-only condition with the first column numbered one. His section 7 discusses Proth’s use of the word theorem and the retracted claim that Proth had purported to prove the conjecture. On page 237 Proth identifies the zero-or-two condition in the third oblique column as something to establish. The subsequent inverse and construction questions, and the final prime-sum assertion, are separate from the selected conjecture. Both frozen languages and the administrative readback give the same prime row, recurrence, leftmost index, and positive-depth quantifier. Each of the twelve formula instances rendered in KaTeX 0.19.1, with three in each statement and each assumptions field. The stored references credit Proth as the original proposer and record the conjecture as open as of Muney’s preprint. The review context and administrative revision agree, and the local frozen Lean SHA-256 equals the context digest.",
+  "source_digest": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269",
+  "target_id": "proposition"
+}
