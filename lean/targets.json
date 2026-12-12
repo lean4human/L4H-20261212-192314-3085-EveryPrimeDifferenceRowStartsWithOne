@@ -32,8 +32,8 @@
         "locator": "Proth, 1878, printed pp. 236–237, the two assertions immediately below the difference table on p. 237. Chase, 2024, section 1, p. 2611, gives the modern form with initial term two.",
         "path": "README.md",
         "prior_credit": "François Proth published the equivalent formulation in 1878. Norman L. Gilbreath independently rediscovered it in 1958. Killgrove and Ralston, Odlyzko, Plouffe, and Colonna reported finite computations. Chase proved an analogue for small independent random gaps. Chase, Hunter, and Tao proved an analogue for Cramér’s random model and a deterministic criterion with additional hypotheses.",
-        "revision": "a307dedc0bc6877d096e11bd4d015b7551dc168d",
-        "sha256": "ec3e52ac4362960c4d414cbfa3bac43c3023b4e678d9ad1d41071cd0861c14b0"
+        "revision": "247338f518f029fb0edc64e60329d9be09957ed2",
+        "sha256": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269"
       },
       "state": "preparing",
       "target_digest": "c2b06e9e94cd075e87438493ae3055f3803ab283b516353345d0e5dbdc66f7a8"
