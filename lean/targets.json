@@ -24,6 +24,30 @@
           "value": "冻结命题刻画真实素数序列差分阵列的完整左边缘。证明需要覆盖每一次正次数迭代，任意一次正次数迭代的反例均可否证猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Row zero is excluded from the equality and starts with 2. Row one starts with the magnitude of 3 minus 2, which is 1. In forming row two from the row beginning 1, 2, 2, the first two outputs are 1 and 0. Reversing the order of subtraction preserves both magnitudes.",
+        "correspondence": {
+          "conclusion": "The entry with column index zero is exactly one at every positive row index. An index where that entry differs from one would refute the assertion.",
+          "correspondence": "Deleting Proth’s initial 1 shifts columns by one at every depth because the difference operator commutes with deleting the first term. Chase’s first column, numbered one, is therefore Proth’s second column and the frozen array’s column zero. Reindexing columns preserves each row number and the difference rule.",
+          "definitions": "The frozen row with index zero is the increasing enumeration of all primes. The row at the successor of any natural-number index is the absolute difference of adjacent entries in the preceding row, using ordinary integer subtraction before taking the magnitude.",
+          "hypotheses": "The row is fixed to the actual primes, the two indices are nonnegative, and the equality is tested at every strictly positive row index. There are no additional assumptions on prime gaps.",
+          "reviewer": "site-review-2L42WaPC6Dm2oKXvW1tlacqQNhWJWgQPyQ5Ur-dfX-Q",
+          "scope": "The revision registers the prime-sequence conjecture. Proth’s inverse reconstruction and construction questions below the assertion have separate objectives. The supplied administrative snapshot is awaiting source review and target admission. The Lean correspondence is assessed by reading the frozen declaration.",
+          "source_statement": "On printed page 237 of Sur la série des nombres premiers, Proth asserts an alternating sequence of first entries and restates it as an all-ones second oblique column among the difference rows. His initial row on page 236 begins with 1. Chase’s journal version, section 1, page 2611, formulates the conjecture on the prime row beginning with 2."
+        },
+        "dependencies": "The target imports Mathlib and uses Nat.nth, Nat.Prime, Nat.rec, integer coercions, and Int.natAbs. The fixed Formal Conjectures intake file gives the same initial enumerator, difference construction, and positive-depth claim. It registers the theorem as open and has a sorry placeholder. The literature computations and the model hypotheses are absent from the target’s premises.",
+        "domains": "Both array indices and all array entries are natural numbers. The two neighboring entries are embedded in the integers for subtraction, and Int.natAbs returns the nonnegative magnitude as a natural number. The zeroth row has all primes in increasing order.",
+        "evidence": {
+          "audit_sha256": "fcd4562c0edf05a62462c68e04ea9a171491d24ce66c753a6ab9ff6bdc5188f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e1395e7bd53a3eac475f35a7cb9905413ff32a358bca1e03fddfd78bc8417cd"
+        },
+        "nonvacuity": "The infinitude of primes ensures that every base entry exists and every later row has a neighbor at each position. The test at row one has a true positivity premise and a concrete value. At general depth k, the tested entry depends only on the first k plus one primes.",
+        "preparer": "site-publication-247338f518f029fb0edc64e60329d9be09957ed2",
+        "reviewer": "site-review-2L42WaPC6Dm2oKXvW1tlacqQNhWJWgQPyQ5Ur-dfX-Q",
+        "source_sha256": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269",
+        "target_digest": "c2b06e9e94cd075e87438493ae3055f3803ab283b516353345d0e5dbdc66f7a8"
+      },
       "source": {
         "authors": [
           "François Proth",
@@ -35,7 +59,7 @@
         "revision": "247338f518f029fb0edc64e60329d9be09957ed2",
         "sha256": "2fa0a1c9cffde2f2590290ee8444b373932d66cb8f12cbc1572d93a6b5f80269"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2b06e9e94cd075e87438493ae3055f3803ab283b516353345d0e5dbdc66f7a8"
     }
   }
